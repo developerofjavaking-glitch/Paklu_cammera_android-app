@@ -1,0 +1,345 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<!-- Device: HUAWEI JSN-L22 (HWJSN-H), fingerprint: unknown -->
+<map>
+	<boolean name="audio_control" value="false" />
+	<string name="camera_resolution_0">5120 2448</string>
+	<boolean name="done_first_time" value="true" />
+	<boolean name="done_hdr_info" value="true" />
+	<string name="focus_value_0">focus_mode_macro</string>
+	<string name="preference_adjust_levels">0</string>
+	<boolean name="preference_alt_image_holder" value="false" />
+	<boolean name="preference_alt_indication" value="true" />
+	<string name="preference_angle_highlight_color">green</string>
+	<string name="preference_antibanding">auto</string>
+	<string name="preference_audio_control_type">noise</string>
+	<string name="preference_audio_stream">system</string>
+	<boolean name="preference_auto_level" value="false" />
+	<boolean name="preference_auto_level_fixed_size" value="false" />
+	<string name="preference_auto_level_mode">default</string>
+	<string name="preference_auto_level_ratio">default</string>
+	<boolean name="preference_background_photo_saving" value="true" />
+	<boolean name="preference_burst_lock" value="false" />
+	<boolean name="preference_burst_low_brightness" value="false" />
+	<string name="preference_button_camera">shutter_button</string>
+	<string name="preference_button_focus">autofocus</string>
+	<string name="preference_button_headset">nothing</string>
+	<string name="preference_button_next">really_nothing</string>
+	<string name="preference_button_play">really_nothing</string>
+	<string name="preference_button_prev">really_nothing</string>
+	<string name="preference_button_search">nothing</string>
+	<string name="preference_button_stop">really_nothing</string>
+	<string name="preference_button_vol_down">nothing</string>
+	<string name="preference_button_vol_up">nothing</string>
+	<string name="preference_button_zoom_in">zoom_in</string>
+	<string name="preference_button_zoom_out">zoom_out</string>
+	<boolean name="preference_camera2_fast_burst" value="true" />
+	<boolean name="preference_center_focus" value="true" />
+	<boolean name="preference_color_probe" value="false" />
+	<string name="preference_color_probe_size">normal</string>
+	<boolean name="preference_crop_border" value="true" />
+	<string name="preference_crop_guide">crop_guide_none</string>
+	<string name="preference_crop_guide_color">yellow</string>
+	<boolean name="preference_ctrl_panel_audio_control" value="false" />
+	<boolean name="preference_ctrl_panel_color_effect" value="false" />
+	<boolean name="preference_ctrl_panel_expo_metering_area" value="true" />
+	<boolean name="preference_ctrl_panel_exposure" value="true" />
+	<boolean name="preference_ctrl_panel_face_detection" value="true" />
+	<boolean name="preference_ctrl_panel_flash" value="false" />
+	<boolean name="preference_ctrl_panel_focus" value="true" />
+	<boolean name="preference_ctrl_panel_immersive_mode" value="false" />
+	<boolean name="preference_ctrl_panel_iso" value="true" />
+	<boolean name="preference_ctrl_panel_lock" value="true" />
+	<boolean name="preference_ctrl_panel_lock_wb" value="true" />
+	<string name="preference_ctrl_panel_margin">xlarge</string>
+	<boolean name="preference_ctrl_panel_photo_mode" value="false" />
+	<boolean name="preference_ctrl_panel_popup" value="true" />
+	<boolean name="preference_ctrl_panel_scene_mode" value="true" />
+	<boolean name="preference_ctrl_panel_selfie_mode" value="false" />
+	<boolean name="preference_ctrl_panel_settings" value="true" />
+	<boolean name="preference_ctrl_panel_switch_camera" value="true" />
+	<boolean name="preference_ctrl_panel_white_balance" value="true" />
+	<boolean name="preference_custom_dng_creator" value="false" />
+	<boolean name="preference_darken_outside_border" value="false" />
+	<boolean name="preference_default_color_correction" value="true" />
+	<boolean name="preference_dng_bad_pixels" value="true" />
+	<boolean name="preference_dng_custom_bad_pixels" value="false" />
+	<boolean name="preference_dng_custom_bad_pixels_le" value="false" />
+	<boolean name="preference_dng_noise_profile" value="true" />
+	<boolean name="preference_dng_pack_bits" value="false" />
+	<boolean name="preference_dont_rotate" value="false" />
+	<string name="preference_dro_adjust_levels">0</string>
+	<boolean name="preference_dro_save_base" value="false" />
+	<string name="preference_edge">fast</string>
+	<string name="preference_expo_bracketing_down">1</string>
+	<string name="preference_expo_bracketing_up">1</string>
+	<boolean name="preference_expo_bracketing_use_iso" value="true" />
+	<boolean name="preference_expo_bracketing_use_iso_0" value="false" />
+	<boolean name="preference_expo_bracketing_use_iso_1" value="false" />
+	<boolean name="preference_expo_steps" value="false" />
+	<string name="preference_exposure">1</string>
+	<long name="preference_exposure_time" value="4570882" />
+	<boolean name="preference_face_detection" value="false" />
+	<boolean name="preference_face_detection_sound" value="false" />
+	<string name="preference_fake_flash">none</string>
+	<boolean name="preference_fast_burst_disable_filters" value="true" />
+	<boolean name="preference_filtering_capture_only" value="true" />
+	<boolean name="preference_flash_mode_auto" value="true" />
+	<boolean name="preference_flash_mode_off" value="true" />
+	<boolean name="preference_flash_mode_on" value="true" />
+	<boolean name="preference_flash_mode_red_eye" value="true" />
+	<boolean name="preference_flash_mode_torch" value="true" />
+	<boolean name="preference_flip_front_facing" value="false" />
+	<boolean name="preference_focus_mode_continuous" value="true" />
+	<boolean name="preference_focus_mode_continuous_video" value="true" />
+	<boolean name="preference_focus_mode_edof" value="true" />
+	<boolean name="preference_focus_mode_fixed" value="true" />
+	<boolean name="preference_focus_mode_infinity" value="true" />
+	<boolean name="preference_focus_mode_locked" value="true" />
+	<boolean name="preference_focus_mode_macro" value="true" />
+	<boolean name="preference_focus_mode_manual2" value="true" />
+	<string name="preference_focus_range">default</string>
+	<boolean name="preference_force_face_focus" value="true" />
+	<boolean name="preference_force_iso_exposure" value="true" />
+	<boolean name="preference_force_manual_wb" value="true" />
+	<boolean name="preference_force_video_4k" value="false" />
+	<boolean name="preference_free_memory" value="true" />
+	<boolean name="preference_full_size_copy" value="false" />
+	<string name="preference_geomagnetic_sensor_delay">default</string>
+	<boolean name="preference_ghost_image" value="false" />
+	<string name="preference_ghost_image_position">inside</string>
+	<boolean name="preference_ghost_image_slider" value="true" />
+	<string name="preference_ghost_image_source">last_photo</string>
+	<boolean name="preference_gps_altitude" value="true" />
+	<boolean name="preference_gps_direction" value="false" />
+	<boolean name="preference_gps_speed" value="true" />
+	<string name="preference_grid">preference_grid_4x2</string>
+	<string name="preference_grid_color">white</string>
+	<string name="preference_gui_orientation">auto</string>
+	<string name="preference_gui_type">phone</string>
+	<string name="preference_gui_type_portrait">default</string>
+	<string name="preference_hdr_adjust_levels">0</string>
+	<string name="preference_hdr_align">align_crop</string>
+	<boolean name="preference_hdr_deghost" value="true" />
+	<boolean name="preference_hdr_ignore_sf" value="false" />
+	<string name="preference_hdr_local_contrast">7</string>
+	<boolean name="preference_hdr_save_expo" value="false" />
+	<string name="preference_hdr_stops">4</string>
+	<string name="preference_hdr_stops_up">4</string>
+	<string name="preference_hdr_tonemapping">reinhard</string>
+	<string name="preference_histogram_accuracy">normal</string>
+	<string name="preference_histogram_frequency">normal</string>
+	<string name="preference_histogram_mode">brightness</string>
+	<string name="preference_histogram_size">normal</string>
+	<string name="preference_image_format">jpeg</string>
+	<string name="preference_immersive_mode">immersive_mode_overlay</string>
+	<boolean name="preference_iso_steps" value="false" />
+	<boolean name="preference_keep_display_on" value="false" />
+	<boolean name="preference_location" value="false" />
+	<string name="preference_lock_orientation">none</string>
+	<boolean name="preference_lock_preview_fps" value="false" />
+	<boolean name="preference_lock_video" value="false" />
+	<string name="preference_lock_video_orientation">none</string>
+	<int name="preference_manual_iso" value="492" />
+	<boolean name="preference_max_brightness" value="false" />
+	<string name="preference_metadata_author"></string>
+	<string name="preference_metadata_comment"></string>
+	<boolean name="preference_metadata_comment_as_file" value="false" />
+	<boolean name="preference_metadata_mode_info" value="false" />
+	<boolean name="preference_metadata_position_info" value="false" />
+	<boolean name="preference_metadata_processing_info" value="false" />
+	<boolean name="preference_metadata_sensor_info" value="false" />
+	<boolean name="preference_mode_panel_audio_control" value="false" />
+	<boolean name="preference_mode_panel_color_effect" value="false" />
+	<boolean name="preference_mode_panel_expo_metering_area" value="false" />
+	<boolean name="preference_mode_panel_exposure" value="false" />
+	<boolean name="preference_mode_panel_face_detection" value="false" />
+	<boolean name="preference_mode_panel_flash" value="true" />
+	<boolean name="preference_mode_panel_focus" value="true" />
+	<boolean name="preference_mode_panel_immersive_mode" value="false" />
+	<boolean name="preference_mode_panel_iso" value="true" />
+	<boolean name="preference_mode_panel_lock" value="false" />
+	<boolean name="preference_mode_panel_lock_wb" value="false" />
+	<boolean name="preference_mode_panel_photo_mode" value="true" />
+	<boolean name="preference_mode_panel_popup" value="false" />
+	<boolean name="preference_mode_panel_scene_mode" value="false" />
+	<boolean name="preference_mode_panel_selfie_mode" value="false" />
+	<boolean name="preference_mode_panel_settings" value="false" />
+	<boolean name="preference_mode_panel_switch_camera" value="false" />
+	<boolean name="preference_mode_panel_white_balance" value="false" />
+	<boolean name="preference_multitouch_zoom" value="true" />
+	<string name="preference_noise_reduction">fast</string>
+	<string name="preference_nr_adjust_levels">0</string>
+	<string name="preference_nr_align">align</string>
+	<boolean name="preference_nr_disable_filters" value="true" />
+	<boolean name="preference_nr_save_base" value="false" />
+	<boolean name="preference_nr_slow_burst" value="false" />
+	<string name="preference_optical_stabilization">off</string>
+	<string name="preference_orientation_sensor">gravity</string>
+	<string name="preference_orientation_sensor_delay">default</string>
+	<string name="preference_osd_font_size">normal</string>
+	<string name="preference_osd_frequency">normal</string>
+	<boolean name="preference_osd_slow_if_busy" value="false" />
+	<boolean name="preference_pause_preview" value="false" />
+	<string name="preference_photo_mode">hdr</string>
+	<boolean name="preference_photo_mode_dro" value="true" />
+	<boolean name="preference_photo_mode_expo_bracketing" value="true" />
+	<boolean name="preference_photo_mode_fast_burst" value="true" />
+	<boolean name="preference_photo_mode_focus_bracketing" value="true" />
+	<boolean name="preference_photo_mode_hdr" value="true" />
+	<boolean name="preference_photo_mode_nr" value="true" />
+	<boolean name="preference_popup_auto_level" value="true" />
+	<boolean name="preference_popup_burst_interval" value="true" />
+	<boolean name="preference_popup_burst_mode" value="true" />
+	<boolean name="preference_popup_camera" value="false" />
+	<boolean name="preference_popup_capture_rate" value="true" />
+	<string name="preference_popup_color">black</string>
+	<boolean name="preference_popup_color_effect" value="true" />
+	<boolean name="preference_popup_expanded_lists" value="false" />
+	<string name="preference_popup_font_size">normal</string>
+	<boolean name="preference_popup_ghost_image" value="false" />
+	<boolean name="preference_popup_grid" value="true" />
+	<boolean name="preference_popup_hdr_deghost" value="true" />
+	<boolean name="preference_popup_hdr_local_contrast" value="true" />
+	<boolean name="preference_popup_hdr_n_tiles" value="true" />
+	<boolean name="preference_popup_hdr_tonemapping" value="true" />
+	<boolean name="preference_popup_hdr_unsharp_mask" value="true" />
+	<boolean name="preference_popup_hdr_unsharp_mask_radius" value="true" />
+	<boolean name="preference_popup_histogram" value="false" />
+	<boolean name="preference_popup_iso" value="true" />
+	<boolean name="preference_popup_iso_fixed" value="true" />
+	<boolean name="preference_popup_iso_max" value="true" />
+	<boolean name="preference_popup_optical_stabilization" value="false" />
+	<boolean name="preference_popup_photo_mode" value="true" />
+	<boolean name="preference_popup_photos_count" value="true" />
+	<boolean name="preference_popup_raw" value="false" />
+	<boolean name="preference_popup_resolution" value="true" />
+	<boolean name="preference_popup_scene_mode" value="true" />
+	<string name="preference_popup_size">normal</string>
+	<boolean name="preference_popup_stamp" value="false" />
+	<boolean name="preference_popup_stops" value="true" />
+	<boolean name="preference_popup_timer" value="true" />
+	<boolean name="preference_popup_video_bitrate" value="false" />
+	<boolean name="preference_popup_video_fps" value="false" />
+	<boolean name="preference_popup_white_balance" value="true" />
+	<boolean name="preference_preview_auto_in_manual_mode" value="false" />
+	<string name="preference_preview_double_tap">autofocus</string>
+	<boolean name="preference_preview_fps_override" value="false" />
+	<string name="preference_preview_location">auto</string>
+	<string name="preference_preview_long_touch">metering_area</string>
+	<boolean name="preference_preview_max_size" value="false" />
+	<string name="preference_preview_resolution">auto</string>
+	<string name="preference_preview_surface">surface</string>
+	<string name="preference_preview_tap">focus_area</string>
+	<string name="preference_quality">100</string>
+	<boolean name="preference_raw" value="false" />
+	<boolean name="preference_raw_lens_shading" value="true" />
+	<boolean name="preference_raw_thumbnail" value="false" />
+	<boolean name="preference_record_audio" value="true" />
+	<string name="preference_record_audio_channels">audio_default</string>
+	<string name="preference_record_audio_sample_rate">default</string>
+	<string name="preference_record_audio_src">audio_src_camcorder</string>
+	<boolean name="preference_require_location" value="false" />
+	<boolean name="preference_reset_flash" value="false" />
+	<boolean name="preference_reset_manual_focus" value="false" />
+	<boolean name="preference_reset_manual_focus_0" value="true" />
+	<boolean name="preference_reset_manual_mode" value="false" />
+	<boolean name="preference_reset_manual_mode_0" value="true" />
+	<boolean name="preference_reset_manual_wb" value="false" />
+	<boolean name="preference_reset_manual_wb_0" value="true" />
+	<string name="preference_rotate_preview">0</string>
+	<string name="preference_saturation">2.0</string>
+	<string name="preference_saturation_b">1.7</string>
+	<string name="preference_saturation_g">1.1</string>
+	<string name="preference_saturation_r">0.5</string>
+	<boolean name="preference_save_exif" value="true" />
+	<string name="preference_save_photo_prefix">IMG_</string>
+	<string name="preference_save_raw_folder">same_as_photo</string>
+	<string name="preference_save_video_folder">same_as_photo</string>
+	<string name="preference_save_video_prefix">VID_</string>
+	<boolean name="preference_save_zoom" value="false" />
+	<string name="preference_save_zulu_time">local</string>
+	<string name="preference_scene_mode">auto</string>
+	<boolean name="preference_scenes_continuous_focus" value="true" />
+	<boolean name="preference_separate_level_calibration" value="false" />
+	<boolean name="preference_show_angle" value="true" />
+	<boolean name="preference_show_angle_line" value="false" />
+	<boolean name="preference_show_battery" value="true" />
+	<boolean name="preference_show_exposure_buttons" value="true" />
+	<boolean name="preference_show_focus_distance" value="false" />
+	<boolean name="preference_show_focus_range" value="false" />
+	<boolean name="preference_show_geo_direction" value="false" />
+	<boolean name="preference_show_geo_direction_lines" value="false" />
+	<boolean name="preference_show_histogram" value="false" />
+	<boolean name="preference_show_iso" value="true" />
+	<boolean name="preference_show_memory_usage" value="false" />
+	<boolean name="preference_show_mode_panel" value="false" />
+	<boolean name="preference_show_pitch_lines" value="false" />
+	<boolean name="preference_show_take_photo" value="true" />
+	<boolean name="preference_show_time" value="true" />
+	<boolean name="preference_show_toasts" value="true" />
+	<boolean name="preference_show_video_max_amp" value="true" />
+	<boolean name="preference_show_when_locked" value="true" />
+	<boolean name="preference_show_white_balance" value="false" />
+	<boolean name="preference_show_white_balance_xy" value="false" />
+	<boolean name="preference_show_zoom" value="true" />
+	<boolean name="preference_show_zoom_controls" value="false" />
+	<boolean name="preference_show_zoom_slider_controls" value="false" />
+	<string name="preference_shutter_button_size">normal</string>
+	<string name="preference_shutter_button_style">hedgecam</string>
+	<string name="preference_shutter_sound_select">default</string>
+	<boolean name="preference_sliders_auto_switch" value="true" />
+	<string name="preference_sliders_gap">normal</string>
+	<string name="preference_sliders_location">shutter</string>
+	<string name="preference_sliders_size">large</string>
+	<boolean name="preference_stamp" value="false" />
+	<boolean name="preference_stamp_background" value="false" />
+	<string name="preference_stamp_dateformat">preference_stamp_dateformat_default</string>
+	<string name="preference_stamp_font_color">white</string>
+	<string name="preference_stamp_fontsize">12</string>
+	<string name="preference_stamp_gpsformat">preference_stamp_gpsformat_default</string>
+	<string name="preference_stamp_location_x">right</string>
+	<string name="preference_stamp_location_y">bottom</string>
+	<boolean name="preference_stamp_store_address" value="false" />
+	<boolean name="preference_stamp_store_altitude" value="false" />
+	<string name="preference_stamp_timeformat">preference_stamp_timeformat_default</string>
+	<boolean name="preference_startup_focus" value="true" />
+	<boolean name="preference_subfolders_burst_short_names" value="true" />
+	<string name="preference_switch_camera_button">cyclic</string>
+	<string name="preference_system_ui_orientation">portrait</string>
+	<boolean name="preference_take_photo_border" value="true" />
+	<string name="preference_textstamp"></string>
+	<boolean name="preference_thumbnail_animation" value="true" />
+	<string name="preference_timer">0</string>
+	<boolean name="preference_timer_beep" value="true" />
+	<boolean name="preference_timer_speak" value="false" />
+	<boolean name="preference_timer_start_sound" value="false" />
+	<string name="preference_tone_mapping">off</string>
+	<string name="preference_tone_mapping_video">off</string>
+	<boolean name="preference_touch_capture" value="false" />
+	<boolean name="preference_ui_left_handed" value="false" />
+	<boolean name="preference_uncompressed_photo" value="false" />
+	<boolean name="preference_update_focus_for_video" value="false" />
+	<boolean name="preference_use_1920x1088" value="true" />
+	<boolean name="preference_use_camera2" value="true" />
+	<string name="preference_use_subfolders">none</string>
+	<boolean name="preference_use_subfolders_burst" value="false" />
+	<boolean name="preference_using_saf" value="false" />
+	<boolean name="preference_video_flash" value="false" />
+	<string name="preference_video_format">default</string>
+	<boolean name="preference_video_low_power_check" value="true" />
+	<boolean name="preference_video_restart_max_filesize" value="true" />
+	<boolean name="preference_video_sound" value="true" />
+	<boolean name="preference_video_stabilization" value="false" />
+	<string name="preference_video_subtitle">preference_video_subtitle_no</string>
+	<boolean name="preference_wait_face" value="false" />
+	<boolean name="preference_warn_raw_off" value="false" />
+	<boolean name="preference_wb_steps" value="false" />
+	<string name="preference_white_balance">auto</string>
+	<string name="preference_yuv_conversion">default</string>
+	<boolean name="preference_zoom_when_focusing" value="false" />
+	<string name="save_location_history_0">HedgeCam</string>
+	<int name="save_location_history_size" value="1" />
+	<boolean name="selfie_mode" value="true" />
+	<boolean name="show_seekbars" value="true" />
+	<string name="video_quality_0">1_r3840x2160</string>
+</map>

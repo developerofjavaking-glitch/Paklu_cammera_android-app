@@ -767,14 +767,14 @@ jobs:
               private void bindUseCases() {
                   if (cameraProvider == null) return;
                   CameraSelector sel = (lensFacing == CameraSelector.LENS_FACING_BACK) ? CameraSelector.DEFAULT_BACK_CAMERA : CameraSelector.DEFAULT_FRONT_CAMERA;
-                  if (!cameraProvider.hasCamera(sel)) {
-                      if (lensFacing == CameraSelector.LENS_FACING_FRONT) { Toast.makeText(this, "Front camera unavailable", Toast.LENGTH_SHORT).show(); lensFacing = CameraSelector.LENS_FACING_BACK; sel = CameraSelector.DEFAULT_BACK_CAMERA; }
-                      else { Toast.makeText(this, "No rear camera found", Toast.LENGTH_LONG).show(); return; }
-                  }
-                  Preview preview = new Preview.Builder().build(); preview.setSurfaceProvider(previewView.getSurfaceProvider());
-                  imageCapture = new ImageCapture.Builder().setCaptureMode(ImageCapture.CAPTURE_MODE_MAXIMIZE_QUALITY).setFlashMode(flashMode).build();
-                  imageCapture.setTargetRotation(displayRot());
                   try {
+                      if (!cameraProvider.hasCamera(sel)) {
+                          if (lensFacing == CameraSelector.LENS_FACING_FRONT) { Toast.makeText(this, "Front camera unavailable", Toast.LENGTH_SHORT).show(); lensFacing = CameraSelector.LENS_FACING_BACK; sel = CameraSelector.DEFAULT_BACK_CAMERA; }
+                          else { Toast.makeText(this, "No rear camera found", Toast.LENGTH_LONG).show(); return; }
+                      }
+                      Preview preview = new Preview.Builder().build(); preview.setSurfaceProvider(previewView.getSurfaceProvider());
+                      imageCapture = new ImageCapture.Builder().setCaptureMode(ImageCapture.CAPTURE_MODE_MAXIMIZE_QUALITY).setFlashMode(flashMode).build();
+                      imageCapture.setTargetRotation(displayRot());
                       cameraProvider.unbindAll();
                       camera = cameraProvider.bindToLifecycle(this, sel, preview, imageCapture);
                       isCameraBound = true; torchEnabled = false; updateTorchUi(); configureControls();

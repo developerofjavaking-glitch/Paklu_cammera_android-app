@@ -111,14 +111,12 @@ jobs:
           rm -rf "${APP_DIR}"
           mkdir -p "${SRC_DIR}" "${ASSETS_XML}"                    "${RES_DIR}/drawable" "${RES_DIR}/layout" "${RES_DIR}/raw"                    "${RES_DIR}/values" "${RES_DIR}/xml"                    "${RES_DIR}/mipmap-mdpi" "${RES_DIR}/mipmap-hdpi"                    "${RES_DIR}/mipmap-xhdpi" "${RES_DIR}/mipmap-xxhdpi"                    "${RES_DIR}/mipmap-xxxhdpi"
 
-          # Copy repo XML configs
           if [ -d "${XML_DIR}" ]; then
             find "${XML_DIR}" -maxdepth 1 -type f -iname "*.xml" -exec cp -f {} "${ASSETS_XML}/" \;
           fi
           echo "Bundled XML configs:"
           ls -lh "${ASSETS_XML}"
 
-          # Copy repo WAV sounds
           if [ -f "${SOUND_DIR}/shutter_sound.wav" ]; then
             cp -f "${SOUND_DIR}/shutter_sound.wav" "${RES_DIR}/raw/shutter_sound.wav"
           fi
@@ -126,7 +124,6 @@ jobs:
             cp -f "${SOUND_DIR}/focus_beep.wav" "${RES_DIR}/raw/focus_beep.wav"
           fi
 
-          # Resize logo PNGs into all mipmap densities
           python3 - << 'PY_LOGO'
           import os
           from PIL import Image
@@ -151,7 +148,6 @@ jobs:
           print("Generated all mipmap launcher PNGs from repo logo/")
           PY_LOGO
 
-          # Gradle files
           cat << 'EOF' > "${APP_DIR}/settings.gradle"
           pluginManagement {
               repositories {
@@ -535,23 +531,73 @@ jobs:
                   android:layout_gravity="bottom"
                   android:background="@drawable/bg_bottom_scrim"
                   android:orientation="vertical"
-                  android:paddingTop="26dp"
+                  android:paddingTop="22dp"
                   android:paddingBottom="14dp">
 
+                  <!-- XML Filter Intensity Slider (shown when a filter is active) -->
+                  <LinearLayout
+                      android:id="@+id/intensityPanel"
+                      android:layout_width="match_parent"
+                      android:layout_height="wrap_content"
+                      android:layout_marginStart="24dp"
+                      android:layout_marginEnd="24dp"
+                      android:layout_marginBottom="8dp"
+                      android:background="@drawable/bg_ev_panel"
+                      android:gravity="center_vertical"
+                      android:orientation="horizontal"
+                      android:paddingStart="14dp"
+                      android:paddingTop="6dp"
+                      android:paddingEnd="14dp"
+                      android:paddingBottom="6dp"
+                      android:visibility="gone">
+
+                      <TextView
+                          android:layout_width="wrap_content"
+                          android:layout_height="wrap_content"
+                          android:text="XML"
+                          android:textColor="@color/accent_cyan"
+                          android:textSize="11sp"
+                          android:textStyle="bold" />
+
+                      <SeekBar
+                          android:id="@+id/seekIntensity"
+                          android:layout_width="0dp"
+                          android:layout_height="wrap_content"
+                          android:layout_marginStart="8dp"
+                          android:layout_marginEnd="8dp"
+                          android:layout_weight="1"
+                          android:max="100"
+                          android:progress="100"
+                          android:progressBackgroundTint="#44FFFFFF"
+                          android:progressTint="@color/accent_cyan"
+                          android:thumbTint="@color/accent_cyan" />
+
+                      <TextView
+                          android:id="@+id/tvIntensityValue"
+                          android:layout_width="42dp"
+                          android:layout_height="wrap_content"
+                          android:gravity="end"
+                          android:text="100%"
+                          android:textColor="@color/text_primary"
+                          android:textSize="11sp"
+                          android:textStyle="bold" />
+                  </LinearLayout>
+
+                  <!-- EV Slider Panel -->
                   <LinearLayout
                       android:id="@+id/evPanel"
                       android:layout_width="match_parent"
                       android:layout_height="wrap_content"
                       android:layout_marginStart="24dp"
                       android:layout_marginEnd="24dp"
-                      android:layout_marginBottom="12dp"
+                      android:layout_marginBottom="8dp"
                       android:background="@drawable/bg_ev_panel"
                       android:gravity="center_vertical"
                       android:orientation="horizontal"
                       android:paddingStart="14dp"
-                      android:paddingTop="8dp"
+                      android:paddingTop="6dp"
                       android:paddingEnd="14dp"
-                      android:paddingBottom="8dp"
+                      android:paddingBottom="6dp"
                       android:visibility="gone">
 
                       <TextView
@@ -586,6 +632,7 @@ jobs:
                           android:textStyle="bold" />
                   </LinearLayout>
 
+                  <!-- Zoom, Ratio, Watermark & EV pills -->
                   <LinearLayout
                       android:layout_width="wrap_content"
                       android:layout_height="wrap_content"
@@ -600,9 +647,11 @@ jobs:
                       android:paddingBottom="4dp">
 
                       <TextView android:id="@+id/btnZoom1" style="@style/ZoomPill" android:background="@drawable/bg_pill_active" android:text="1.0x" android:textColor="@color/accent_gold" />
-                      <TextView android:id="@+id/btnZoom2" style="@style/ZoomPill" android:layout_marginStart="4dp" android:text="2.0x" />
-                      <TextView android:id="@+id/btnZoom3" style="@style/ZoomPill" android:layout_marginStart="4dp" android:text="5.0x" />
-                      <View android:layout_width="1dp" android:layout_height="16dp" android:layout_marginStart="6dp" android:layout_marginEnd="6dp" android:background="#38FFFFFF" />
+                      <TextView android:id="@+id/btnZoom2" style="@style/ZoomPill" android:layout_marginStart="2dp" android:text="2.0x" />
+                      <TextView android:id="@+id/btnZoom3" style="@style/ZoomPill" android:layout_marginStart="2dp" android:text="5.0x" />
+                      <View android:layout_width="1dp" android:layout_height="16dp" android:layout_marginStart="5dp" android:layout_marginEnd="5dp" android:background="#38FFFFFF" />
+                      <TextView android:id="@+id/btnRatio" style="@style/ZoomPill" android:minWidth="0dp" android:text="4:3" android:textColor="@color/text_primary" />
+                      <TextView android:id="@+id/btnWatermark" style="@style/ZoomPill" android:minWidth="0dp" android:text="WM" android:textColor="@color/text_secondary" />
                       <TextView android:id="@+id/btnEvToggle" style="@style/ZoomPill" android:minWidth="0dp" android:text="EV" android:textColor="@color/accent_cyan" />
                   </LinearLayout>
 
@@ -610,7 +659,7 @@ jobs:
                       android:layout_width="wrap_content"
                       android:layout_height="wrap_content"
                       android:layout_gravity="center_horizontal"
-                      android:layout_marginBottom="10dp"
+                      android:layout_marginBottom="8dp"
                       android:letterSpacing="0.18"
                       android:text="@string/mode_photo"
                       android:textColor="@color/accent_gold"
@@ -679,7 +728,7 @@ jobs:
                       android:layout_width="wrap_content"
                       android:layout_height="wrap_content"
                       android:layout_gravity="center_horizontal"
-                      android:layout_marginTop="6dp"
+                      android:layout_marginTop="4dp"
                       android:text="@string/save_location_hint"
                       android:textColor="@color/text_secondary"
                       android:textSize="11sp" />
@@ -943,68 +992,121 @@ jobs:
           import android.graphics.Paint;
           import android.graphics.RadialGradient;
           import android.graphics.Shader;
+          import android.graphics.Typeface;
           import android.util.Xml;
+
+          import androidx.exifinterface.media.ExifInterface;
 
           import org.xmlpull.v1.XmlPullParser;
 
+          import java.io.File;
+          import java.io.FileInputStream;
           import java.io.InputStream;
           import java.util.ArrayList;
           import java.util.Collections;
           import java.util.HashMap;
+          import java.util.LinkedHashSet;
           import java.util.List;
           import java.util.Locale;
           import java.util.Map;
+          import java.util.Set;
 
           public final class XmlConfigFilter {
               private static final String ASSETS_FOLDER = "xml_configs";
+              private static final String IMPORT_FOLDER = "imported_xmls";
+              public static final String IMPORT_PREFIX = "user:";
+
+              private static final String[] EXIF_TAGS = new String[]{
+                      ExifInterface.TAG_DATETIME,
+                      ExifInterface.TAG_DATETIME_ORIGINAL,
+                      ExifInterface.TAG_DATETIME_DIGITIZED,
+                      ExifInterface.TAG_MAKE,
+                      ExifInterface.TAG_MODEL,
+                      ExifInterface.TAG_EXPOSURE_TIME,
+                      ExifInterface.TAG_F_NUMBER,
+                      ExifInterface.TAG_PHOTOGRAPHIC_SENSITIVITY,
+                      ExifInterface.TAG_FOCAL_LENGTH,
+                      ExifInterface.TAG_FLASH,
+                      ExifInterface.TAG_WHITE_BALANCE
+              };
 
               private XmlConfigFilter() {}
 
+              public static File getImportDir(Context context) {
+                  File dir = new File(context.getFilesDir(), IMPORT_FOLDER);
+                  if (!dir.exists()) {
+                      //noinspection ResultOfMethodCallIgnored
+                      dir.mkdirs();
+                  }
+                  return dir;
+              }
+
               public static List<String> listConfigs(Context context) {
-                  List<String> list = new ArrayList<>();
+                  Set<String> set = new LinkedHashSet<>();
+                  List<String> builtIn = new ArrayList<>();
                   try {
                       String[] files = context.getAssets().list(ASSETS_FOLDER);
                       if (files != null) {
                           for (String f : files) {
-                              if (f.toLowerCase(Locale.US).endsWith(".xml")) {
-                                  list.add(f);
-                              }
+                              if (f.toLowerCase(Locale.US).endsWith(".xml")) builtIn.add(f);
                           }
                       }
                   } catch (Exception ignored) {}
-                  Collections.sort(list, String.CASE_INSENSITIVE_ORDER);
-                  return list;
+                  Collections.sort(builtIn, String.CASE_INSENSITIVE_ORDER);
+                  set.addAll(builtIn);
+
+                  List<String> imported = new ArrayList<>();
+                  File dir = getImportDir(context);
+                  File[] userFiles = dir.listFiles();
+                  if (userFiles != null) {
+                      for (File f : userFiles) {
+                          if (f.isFile() && f.getName().toLowerCase(Locale.US).endsWith(".xml")) {
+                              imported.add(IMPORT_PREFIX + f.getName());
+                          }
+                      }
+                  }
+                  Collections.sort(imported, String.CASE_INSENSITIVE_ORDER);
+                  set.addAll(imported);
+                  return new ArrayList<>(set);
               }
 
-              public static String displayName(String fileName) {
-                  if (fileName == null || fileName.isEmpty()) return "Original";
-                  String s = fileName.endsWith(".xml") ? fileName.substring(0, fileName.length() - 4) : fileName;
-                  return s.trim();
+              public static String displayName(String key) {
+                  if (key == null || key.isEmpty()) return "Original";
+                  String s = key.startsWith(IMPORT_PREFIX) ? key.substring(IMPORT_PREFIX.length()) : key;
+                  if (s.toLowerCase(Locale.US).endsWith(".xml")) s = s.substring(0, s.length() - 4);
+                  return key.startsWith(IMPORT_PREFIX) ? s.trim() + " ★" : s.trim();
               }
 
-              public static Bitmap applyFromAsset(Context context, Bitmap src, String fileName) {
-                  if (src == null || fileName == null || fileName.isEmpty()) return src;
-                  Map<String, String> kv = parseXml(context, fileName);
-                  FilterParams p = resolveParams(fileName, kv);
+              public static Bitmap applyFromKey(Context context, Bitmap src, String key, float intensity) {
+                  if (src == null || key == null || key.isEmpty() || intensity <= 0.01f) return src;
+                  float strength = clamp(intensity, 0f, 1f);
+                  Map<String, String> kv = parseXml(context, key);
+                  FilterParams p = resolveParams(key, kv);
+
+                  // Blend parameters smoothly toward neutral by intensity
+                  float sat = lerp(1f, p.saturation, strength);
+                  float c = lerp(1f, p.contrast, strength);
+                  float br = p.brightness * strength;
+                  float rg = lerp(1f, p.rGain, strength);
+                  float gg = lerp(1f, p.gGain, strength);
+                  float bg = lerp(1f, p.bGain, strength);
+                  float wm = p.warmth * strength;
+                  float vig = p.vignette * strength;
 
                   Bitmap out = Bitmap.createBitmap(src.getWidth(), src.getHeight(), Bitmap.Config.ARGB_8888);
                   Canvas canvas = new Canvas(out);
                   Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
 
                   ColorMatrix cm = new ColorMatrix();
-
-                  // 1) Overall saturation
                   ColorMatrix satMatrix = new ColorMatrix();
-                  satMatrix.setSaturation(p.saturation);
+                  satMatrix.setSaturation(sat);
                   cm.postConcat(satMatrix);
 
-                  // 2) Contrast + brightness + RGB channel gains + warmth
-                  float c = p.contrast;
-                  float t = (1f - c) * 128f + p.brightness;
+                  float t = (1f - c) * 128f + br;
                   float[] scale = new float[]{
-                          c * p.rGain, 0f, 0f, 0f, t + p.warmth,
-                          0f, c * p.gGain, 0f, 0f, t,
-                          0f, 0f, c * p.bGain, 0f, t - p.warmth * 0.85f,
+                          c * rg, 0f, 0f, 0f, t + wm,
+                          0f, c * gg, 0f, 0f, t,
+                          0f, 0f, c * bg, 0f, t - wm * 0.85f,
                           0f, 0f, 0f, 1f, 0f
                   };
                   cm.postConcat(new ColorMatrix(scale));
@@ -1012,12 +1114,11 @@ jobs:
                   paint.setColorFilter(new ColorMatrixColorFilter(cm));
                   canvas.drawBitmap(src, 0f, 0f, paint);
 
-                  // 3) Subtle optical vignette when enabled by XML config
-                  if (p.vignette > 0.01f) {
+                  if (vig > 0.01f) {
                       float cx = out.getWidth() * 0.5f;
                       float cy = out.getHeight() * 0.5f;
                       float radius = (float) Math.hypot(cx, cy);
-                      int alpha = Math.min(180, Math.round(p.vignette * 255f));
+                      int alpha = Math.min(180, Math.round(vig * 255f));
                       RadialGradient grad = new RadialGradient(
                               cx, cy, radius,
                               new int[]{Color.TRANSPARENT, Color.TRANSPARENT, Color.argb(alpha, 8, 10, 18)},
@@ -1028,13 +1129,73 @@ jobs:
                       vp.setShader(grad);
                       canvas.drawRect(0f, 0f, out.getWidth(), out.getHeight(), vp);
                   }
-
                   return out;
               }
 
-              private static Map<String, String> parseXml(Context context, String fileName) {
+              public static Bitmap drawWatermark(Bitmap src, String filterKey) {
+                  if (src == null) return null;
+                  Bitmap out = src.isMutable() ? src : src.copy(Bitmap.Config.ARGB_8888, true);
+                  Canvas canvas = new Canvas(out);
+                  int w = out.getWidth(), h = out.getHeight();
+                  float textSize = Math.max(22f, Math.min(w, h) * 0.024f);
+                  float padX = textSize * 1.1f;
+                  float padY = textSize * 0.9f;
+
+                  String label = (filterKey != null && !filterKey.isEmpty())
+                          ? "Shot on Camera Pro  •  " + displayName(filterKey).replace(" ★", "")
+                          : "Shot on Camera Pro";
+
+                  Paint bg = new Paint(Paint.ANTI_ALIAS_FLAG);
+                  bg.setColor(Color.argb(120, 6, 10, 22));
+                  Paint txt = new Paint(Paint.ANTI_ALIAS_FLAG);
+                  txt.setColor(Color.argb(240, 248, 250, 252));
+                  txt.setTextSize(textSize);
+                  txt.setTypeface(Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD));
+
+                  float tw = txt.measureText(label);
+                  float left = padX * 0.7f;
+                  float bottom = h - padY * 0.7f;
+                  float top = bottom - textSize * 1.85f;
+                  canvas.drawRoundRect(left, top, left + tw + padX * 1.2f, bottom, textSize * 0.55f, textSize * 0.55f, bg);
+                  canvas.drawText(label, left + padX * 0.6f, bottom - textSize * 0.56f, txt);
+                  return out;
+              }
+
+              public static Map<String, String> snapshotExif(String path) {
                   Map<String, String> map = new HashMap<>();
-                  try (InputStream is = context.getAssets().open(ASSETS_FOLDER + "/" + fileName)) {
+                  try {
+                      ExifInterface exif = new ExifInterface(path);
+                      for (String tag : EXIF_TAGS) {
+                          String v = exif.getAttribute(tag);
+                          if (v != null && !v.isEmpty()) map.put(tag, v);
+                      }
+                  } catch (Exception ignored) {}
+                  return map;
+              }
+
+              public static void restoreExif(String path, Map<String, String> saved) {
+                  if (saved == null || saved.isEmpty()) return;
+                  try {
+                      ExifInterface exif = new ExifInterface(path);
+                      for (Map.Entry<String, String> e : saved.entrySet()) {
+                          exif.setAttribute(e.getKey(), e.getValue());
+                      }
+                      exif.setAttribute(ExifInterface.TAG_ORIENTATION, String.valueOf(ExifInterface.ORIENTATION_NORMAL));
+                      exif.saveAttributes();
+                  } catch (Exception ignored) {}
+              }
+
+              private static InputStream openConfig(Context context, String key) throws Exception {
+                  if (key.startsWith(IMPORT_PREFIX)) {
+                      File f = new File(getImportDir(context), key.substring(IMPORT_PREFIX.length()));
+                      return new FileInputStream(f);
+                  }
+                  return context.getAssets().open(ASSETS_FOLDER + "/" + key);
+              }
+
+              private static Map<String, String> parseXml(Context context, String key) {
+                  Map<String, String> map = new HashMap<>();
+                  try (InputStream is = openConfig(context, key)) {
                       XmlPullParser parser = Xml.newPullParser();
                       parser.setInput(is, "UTF-8");
                       int event = parser.getEventType();
@@ -1045,9 +1206,7 @@ jobs:
                               currentTag = parser.getName();
                               currentName = parser.getAttributeValue(null, "name");
                               String val = parser.getAttributeValue(null, "value");
-                              if (currentName != null && val != null) {
-                                  map.put(currentName, val.trim());
-                              }
+                              if (currentName != null && val != null) map.put(currentName, val.trim());
                           } else if (event == XmlPullParser.TEXT) {
                               if ("string".equals(currentTag) && currentName != null) {
                                   String txt = parser.getText();
@@ -1063,9 +1222,9 @@ jobs:
                   return map;
               }
 
-              private static FilterParams resolveParams(String fileName, Map<String, String> kv) {
+              private static FilterParams resolveParams(String key, Map<String, String> kv) {
                   FilterParams p = new FilterParams();
-                  String low = fileName.toLowerCase(Locale.US);
+                  String low = key.toLowerCase(Locale.US);
 
                   if (low.contains("canon")) {
                       p.saturation = 1.18f; p.contrast = 1.09f; p.brightness = 4f;
@@ -1147,6 +1306,7 @@ jobs:
           import android.content.Intent;
           import android.content.SharedPreferences;
           import android.content.pm.PackageManager;
+          import android.database.Cursor;
           import android.graphics.Bitmap;
           import android.graphics.BitmapFactory;
           import android.graphics.Matrix;
@@ -1160,10 +1320,12 @@ jobs:
           import android.os.Handler;
           import android.os.Looper;
           import android.provider.MediaStore;
+          import android.provider.OpenableColumns;
           import android.provider.Settings;
           import android.util.Range;
           import android.view.Display;
           import android.view.GestureDetector;
+          import android.view.KeyEvent;
           import android.view.MotionEvent;
           import android.view.OrientationEventListener;
           import android.view.ScaleGestureDetector;
@@ -1182,6 +1344,7 @@ jobs:
           import androidx.annotation.NonNull;
           import androidx.appcompat.app.AlertDialog;
           import androidx.appcompat.app.AppCompatActivity;
+          import androidx.camera.core.AspectRatio;
           import androidx.camera.core.Camera;
           import androidx.camera.core.CameraSelector;
           import androidx.camera.core.ExposureState;
@@ -1208,6 +1371,7 @@ jobs:
           import java.util.Date;
           import java.util.List;
           import java.util.Locale;
+          import java.util.Map;
           import java.util.concurrent.ExecutorService;
           import java.util.concurrent.Executors;
           import java.util.concurrent.TimeUnit;
@@ -1219,12 +1383,12 @@ jobs:
               private PreviewView previewView;
               private OverlayView overlayView;
               private View flashOverlay, viewFilterDotCore;
-              private TextView tvCountdown, tvSaveBanner, btnGrantPermission, tvFilterLabel;
-              private LinearLayout permissionOverlay, evPanel;
+              private TextView tvCountdown, tvSaveBanner, btnGrantPermission, tvFilterLabel, tvIntensityValue;
+              private LinearLayout permissionOverlay, evPanel, intensityPanel;
               private ImageButton btnFlash, btnTimer, btnGrid, btnTorch, btnSound, btnFlip;
               private TextView tvFlashLabel, tvTimerLabel, tvGridLabel, tvTorchLabel, tvSoundLabel;
-              private TextView tvEvValue, btnZoom1, btnZoom2, btnZoom3, btnEvToggle;
-              private SeekBar seekEv;
+              private TextView tvEvValue, btnZoom1, btnZoom2, btnZoom3, btnEvToggle, btnRatio, btnWatermark;
+              private SeekBar seekEv, seekIntensity;
               private FrameLayout btnThumbnail, btnShutter, btnFilterDot;
               private ImageView ivThumbnail, ivThumbnailPlaceholder;
 
@@ -1233,8 +1397,10 @@ jobs:
               private ImageCapture imageCapture;
               private int lensFacing = CameraSelector.LENS_FACING_BACK;
               private int flashMode = ImageCapture.FLASH_MODE_AUTO;
-              private int timerSeconds = 0, gridMode = 0;
-              private boolean torchEnabled = false, soundEnabled = true, isCapturing = false, isCameraBound = false, hasRequestedPerms = false;
+              private int timerSeconds = 0, gridMode = 0, aspectRatio = AspectRatio.RATIO_4_3;
+              private int filterIntensity = 100;
+              private boolean torchEnabled = false, soundEnabled = true, watermarkEnabled = false;
+              private boolean isCapturing = false, isCameraBound = false, hasRequestedPerms = false;
               private float z1 = 1f, z2 = 2f, z3 = 5f;
               private String selectedXml = "";
               private List<String> xmlConfigs = new ArrayList<>();
@@ -1263,6 +1429,9 @@ jobs:
                           }
                       });
 
+              private final ActivityResultLauncher<String[]> xmlPickerLauncher =
+                      registerForActivityResult(new ActivityResultContracts.OpenDocument(), this::handleImportedXml);
+
               @Override
               protected void onCreate(Bundle savedInstanceState) {
                   super.onCreate(savedInstanceState);
@@ -1273,9 +1442,12 @@ jobs:
                   bindViews();
 
                   soundEnabled = prefs.getBoolean("sound", true);
+                  watermarkEnabled = prefs.getBoolean("watermark", false);
                   gridMode = prefs.getInt("grid", 0);
                   flashMode = prefs.getInt("flash", ImageCapture.FLASH_MODE_AUTO);
                   timerSeconds = prefs.getInt("timer", 0);
+                  aspectRatio = prefs.getInt("ratio", AspectRatio.RATIO_4_3);
+                  filterIntensity = prefs.getInt("xml_intensity", 100);
                   String u = prefs.getString("last_uri", "");
                   if (u != null && !u.isEmpty()) lastPhotoUri = Uri.parse(u);
 
@@ -1284,10 +1456,15 @@ jobs:
                   selectedXml = prefs.getString("selected_xml", "");
                   if (!selectedXml.isEmpty() && !xmlConfigs.contains(selectedXml)) selectedXml = "";
 
+                  seekIntensity.setProgress(filterIntensity);
+                  tvIntensityValue.setText(filterIntensity + "%");
+
                   updateSoundUi();
                   updateGridUi();
                   updateTimerUi();
                   updateFlashUi();
+                  updateRatioUi();
+                  updateWatermarkUi();
                   updateFilterDotUi();
 
                   initSounds();
@@ -1327,9 +1504,14 @@ jobs:
                   evPanel = findViewById(R.id.evPanel);
                   seekEv = findViewById(R.id.seekEv);
                   tvEvValue = findViewById(R.id.tvEvValue);
+                  intensityPanel = findViewById(R.id.intensityPanel);
+                  seekIntensity = findViewById(R.id.seekIntensity);
+                  tvIntensityValue = findViewById(R.id.tvIntensityValue);
                   btnZoom1 = findViewById(R.id.btnZoom1);
                   btnZoom2 = findViewById(R.id.btnZoom2);
                   btnZoom3 = findViewById(R.id.btnZoom3);
+                  btnRatio = findViewById(R.id.btnRatio);
+                  btnWatermark = findViewById(R.id.btnWatermark);
                   btnEvToggle = findViewById(R.id.btnEvToggle);
                   btnThumbnail = findViewById(R.id.btnThumbnail);
                   ivThumbnail = findViewById(R.id.ivThumbnail);
@@ -1412,10 +1594,13 @@ jobs:
                               return;
                           }
                       }
-                      Preview preview = new Preview.Builder().build();
+                      Preview preview = new Preview.Builder()
+                              .setTargetAspectRatio(aspectRatio)
+                              .build();
                       preview.setSurfaceProvider(previewView.getSurfaceProvider());
                       imageCapture = new ImageCapture.Builder()
                               .setCaptureMode(ImageCapture.CAPTURE_MODE_MAXIMIZE_QUALITY)
+                              .setTargetAspectRatio(aspectRatio)
                               .setFlashMode(flashMode)
                               .build();
                       imageCapture.setTargetRotation(displayRot());
@@ -1522,6 +1707,20 @@ jobs:
                       if (soundEnabled) playFocus();
                   });
 
+                  btnRatio.setOnClickListener(v -> {
+                      aspectRatio = (aspectRatio == AspectRatio.RATIO_4_3) ? AspectRatio.RATIO_16_9 : AspectRatio.RATIO_4_3;
+                      prefs.edit().putInt("ratio", aspectRatio).apply();
+                      updateRatioUi();
+                      bindUseCases();
+                  });
+
+                  btnWatermark.setOnClickListener(v -> {
+                      watermarkEnabled = !watermarkEnabled;
+                      prefs.edit().putBoolean("watermark", watermarkEnabled).apply();
+                      updateWatermarkUi();
+                      showBanner(watermarkEnabled ? "Watermark: ON" : "Watermark: OFF");
+                  });
+
                   btnEvToggle.setOnClickListener(v ->
                           evPanel.setVisibility(evPanel.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE));
 
@@ -1540,24 +1739,22 @@ jobs:
                       @Override public void onStopTrackingTouch(SeekBar b) {}
                   });
 
+                  seekIntensity.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+                      @Override
+                      public void onProgressChanged(SeekBar b, int p, boolean user) {
+                          filterIntensity = p;
+                          tvIntensityValue.setText(p + "%");
+                          if (user) prefs.edit().putInt("xml_intensity", p).apply();
+                      }
+                      @Override public void onStartTrackingTouch(SeekBar b) {}
+                      @Override public void onStopTrackingTouch(SeekBar b) {}
+                  });
+
                   btnZoom1.setOnClickListener(v -> applyZoom(z1));
                   btnZoom2.setOnClickListener(v -> applyZoom(z2));
                   btnZoom3.setOnClickListener(v -> applyZoom(z3));
 
-                  btnShutter.setOnClickListener(v -> {
-                      btnShutter.animate().scaleX(0.90f).scaleY(0.90f).setDuration(75)
-                              .withEndAction(() -> btnShutter.animate().scaleX(1f).scaleY(1f).setDuration(110).start()).start();
-                      if (countdownActive) {
-                          cancelCountdown();
-                          return;
-                      }
-                      if (!isCameraBound || imageCapture == null) {
-                          Toast.makeText(this, "Camera not ready", Toast.LENGTH_SHORT).show();
-                          return;
-                      }
-                      if (timerSeconds > 0) startCountdown(timerSeconds);
-                      else capturePhoto();
-                  });
+                  btnShutter.setOnClickListener(v -> triggerShutter());
 
                   btnFlip.setOnClickListener(v -> {
                       if (!isCameraBound) return;
@@ -1571,6 +1768,30 @@ jobs:
 
                   btnThumbnail.setOnClickListener(v -> openLastPhoto());
                   btnFilterDot.setOnClickListener(v -> showXmlFilterDialog());
+              }
+
+              private void triggerShutter() {
+                  btnShutter.animate().scaleX(0.90f).scaleY(0.90f).setDuration(75)
+                          .withEndAction(() -> btnShutter.animate().scaleX(1f).scaleY(1f).setDuration(110).start()).start();
+                  if (countdownActive) {
+                      cancelCountdown();
+                      return;
+                  }
+                  if (!isCameraBound || imageCapture == null) {
+                      Toast.makeText(this, "Camera not ready", Toast.LENGTH_SHORT).show();
+                      return;
+                  }
+                  if (timerSeconds > 0) startCountdown(timerSeconds);
+                  else capturePhoto();
+              }
+
+              @Override
+              public boolean onKeyDown(int keyCode, KeyEvent event) {
+                  if ((keyCode == KeyEvent.KEYCODE_VOLUME_DOWN || keyCode == KeyEvent.KEYCODE_VOLUME_UP) && hasPerms()) {
+                      triggerShutter();
+                      return true;
+                  }
+                  return super.onKeyDown(keyCode, event);
               }
 
               private void applyZoom(float ratio) {
@@ -1638,6 +1859,15 @@ jobs:
                           soundEnabled ? "SOUND" : "MUTE");
               }
 
+              private void updateRatioUi() {
+                  btnRatio.setText(aspectRatio == AspectRatio.RATIO_16_9 ? "16:9" : "4:3");
+              }
+
+              private void updateWatermarkUi() {
+                  btnWatermark.setTextColor(ContextCompat.getColor(this, watermarkEnabled ? R.color.accent_gold : R.color.text_secondary));
+                  btnWatermark.setBackgroundResource(watermarkEnabled ? R.drawable.bg_pill_active : android.R.color.transparent);
+              }
+
               private void updateFilterDotUi() {
                   boolean active = selectedXml != null && !selectedXml.isEmpty();
                   btnFilterDot.setBackgroundResource(active ? R.drawable.bg_filter_dot_ring_active : R.drawable.bg_filter_dot_ring);
@@ -1645,6 +1875,7 @@ jobs:
                   tvFilterLabel.setText(active ? XmlConfigFilter.displayName(selectedXml) : "XML OFF");
                   tvFilterLabel.setTextColor(ContextCompat.getColor(this, active ? R.color.accent_gold : R.color.text_secondary));
                   tvFilterLabel.setBackgroundResource(active ? R.drawable.bg_pill_active : R.drawable.bg_pill_dark);
+                  intensityPanel.setVisibility(active ? View.VISIBLE : View.GONE);
               }
 
               private void showXmlFilterDialog() {
@@ -1668,8 +1899,39 @@ jobs:
                               showBanner(selectedXml.isEmpty() ? "Filter: Original" : "Filter: " + XmlConfigFilter.displayName(selectedXml));
                               dialog.dismiss();
                           })
+                          .setNeutralButton("Import XML", (d, w) -> xmlPickerLauncher.launch(new String[]{"text/xml", "application/xml", "*/*"}))
                           .setNegativeButton("Close", null)
                           .show();
+              }
+
+              private void handleImportedXml(Uri uri) {
+                  if (uri == null) return;
+                  String fileName = "custom_" + System.currentTimeMillis() + ".xml";
+                  try (Cursor c = getContentResolver().query(uri, null, null, null, null)) {
+                      if (c != null && c.moveToFirst()) {
+                          int idx = c.getColumnIndex(OpenableColumns.DISPLAY_NAME);
+                          if (idx >= 0) {
+                              String n = c.getString(idx);
+                              if (n != null && !n.trim().isEmpty()) fileName = n.trim();
+                          }
+                      }
+                  } catch (Exception ignored) {}
+                  if (!fileName.toLowerCase(Locale.US).endsWith(".xml")) fileName += ".xml";
+                  File dest = new File(XmlConfigFilter.getImportDir(this), fileName);
+                  try (InputStream in = getContentResolver().openInputStream(uri); OutputStream out = new FileOutputStream(dest)) {
+                      if (in == null) return;
+                      byte[] buf = new byte[8192];
+                      int len;
+                      while ((len = in.read(buf)) != -1) out.write(buf, 0, len);
+                      out.flush();
+                      selectedXml = XmlConfigFilter.IMPORT_PREFIX + fileName;
+                      prefs.edit().putString("selected_xml", selectedXml).apply();
+                      xmlConfigs = XmlConfigFilter.listConfigs(this);
+                      updateFilterDotUi();
+                      showBanner("Imported: " + XmlConfigFilter.displayName(selectedXml));
+                  } catch (Exception e) {
+                      Toast.makeText(this, "Import failed: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                  }
               }
 
               private void setupGestures() {
@@ -1770,21 +2032,33 @@ jobs:
                   final String filename = "IMG_" + ts + ".jpg";
                   final File tmp = new File(getCacheDir(), "cap_" + ts + ".jpg");
                   final String activeXml = selectedXml;
+                  final float activeStrength = filterIntensity / 100f;
+                  final boolean addWatermark = watermarkEnabled;
 
                   imageCapture.takePicture(new ImageCapture.OutputFileOptions.Builder(tmp).build(), cameraExecutor,
                           new ImageCapture.OnImageSavedCallback() {
                               @Override
                               public void onImageSaved(@NonNull ImageCapture.OutputFileResults out) {
-                                  if (activeXml != null && !activeXml.isEmpty()) {
+                                  boolean needsReencode = (activeXml != null && !activeXml.isEmpty() && activeStrength > 0.01f) || addWatermark;
+                                  if (needsReencode) {
                                       try {
+                                          Map<String, String> exifData = XmlConfigFilter.snapshotExif(tmp.getAbsolutePath());
                                           Bitmap fullBmp = decodeOriented(tmp.getAbsolutePath(), 2048);
                                           if (fullBmp != null) {
-                                              Bitmap filtered = XmlConfigFilter.applyFromAsset(MainActivity.this, fullBmp, activeXml);
-                                              try (FileOutputStream fos = new FileOutputStream(tmp)) {
-                                                  filtered.compress(Bitmap.CompressFormat.JPEG, 95, fos);
+                                              Bitmap processed = fullBmp;
+                                              if (activeXml != null && !activeXml.isEmpty() && activeStrength > 0.01f) {
+                                                  processed = XmlConfigFilter.applyFromKey(MainActivity.this, fullBmp, activeXml, activeStrength);
                                               }
-                                              if (filtered != fullBmp) fullBmp.recycle();
-                                              filtered.recycle();
+                                              if (addWatermark) {
+                                                  Bitmap wmBmp = XmlConfigFilter.drawWatermark(processed, activeXml);
+                                                  if (wmBmp != null) processed = wmBmp;
+                                              }
+                                              try (FileOutputStream fos = new FileOutputStream(tmp)) {
+                                                  processed.compress(Bitmap.CompressFormat.JPEG, 95, fos);
+                                              }
+                                              if (processed != fullBmp) fullBmp.recycle();
+                                              processed.recycle();
+                                              XmlConfigFilter.restoreExif(tmp.getAbsolutePath(), exifData);
                                           }
                                       } catch (Exception ignored) {}
                                   }
@@ -1812,7 +2086,7 @@ jobs:
                                               loadThumb();
                                           }
                                           String tag = (activeXml != null && !activeXml.isEmpty())
-                                                  ? " [" + XmlConfigFilter.displayName(activeXml) + "]"
+                                                  ? " [" + XmlConfigFilter.displayName(activeXml) + " " + Math.round(activeStrength * 100f) + "%]"
                                                   : "";
                                           showBanner("Saved" + tag + ": Download/" + SUBFOLDER + "/" + filename);
                                       } else {
@@ -2025,6 +2299,14 @@ jobs:
 
           Automated Android APK build from commit \`${GITHUB_SHA::7}\`.
 
+          ### What's New in This Build
+          - **XML Filter Intensity Slider (0%–100%)** for fine-tuning every filter
+          - **Import Custom XML Configs** directly from your phone storage
+          - **EXIF Metadata Preservation** (Date, ISO, Shutter, Aperture, Focal Length)
+          - **Aspect Ratio Toggle** (\`4:3\` / \`16:9\`)
+          - **Optional Watermark** (\`WM\` pill toggle)
+          - **Volume Button Shutter** support
+
           ### Included Assets
           - **\`${APK_NAME}\`** — Ready-to-install Android APK (Android 7.0+ / API 24+)
           - **\`${RAR_NAME}\`** — RAR bundle containing APK, XML configs, \`README.md\`, and \`package.json\`
@@ -2035,7 +2317,7 @@ jobs:
           ### Installation
           1. Download **\`${APK_NAME}\`** (or extract **\`${RAR_NAME}\`**)
           2. Open the APK on your Android phone and allow **Install from unknown sources** if prompted
-          3. Tap the **big top dot** inside the app to choose an XML filter and shoot!
+          3. Tap the **big top dot** inside the app to choose or import an XML filter!
           EOF
 
       - name: Upload Build Artifacts

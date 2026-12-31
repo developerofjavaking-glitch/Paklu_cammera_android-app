@@ -1,0 +1,25 @@
+{
+  "name": "camera-pro",
+  "appName": "Camera Pro",
+  "applicationId": "com.procam.bdcreator.aijavadevs",
+  "version": "1.0.0",
+  "minSdk": 24,
+  "targetSdk": 34,
+  "compileSdk": 34,
+  "photoSaveSubfolder": "camera",
+  "paths": {
+    "xmlConfigs": "xml_configs",
+    "sounds": "sounds",
+    "logo": "logo/logo.png",
+    "logoRound": "logo/logo_round.png"
+  },
+  "filters": [
+    "Canon Warm Film.xml",
+    "DSLR Natural 8K.xml",
+    "Emerald Enhance.xml",
+    "iPhone Crisp Tone.xml",
+    "Pixel HDR Pro.xml",
+    "Vivid Coastal.xml",
+    "Zeiss Cinema Pro.xml"
+  ]
+}

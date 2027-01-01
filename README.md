@@ -1,81 +1,48 @@
 # Camera Pro
 
-[![Build & Release Camera Pro APK](https://github.com/OWNER/REPO/actions/workflows/build-and-release.yml/badge.svg)](../../actions/workflows/build-and-release.yml)
-![Android](https://img.shields.io/badge/Android-7.0%2B%20(API%2024%2B)-3DDC84?logo=android&logoColor=white)
-![CameraX](https://img.shields.io/badge/CameraX-1.4.1-F5B942)
-![Config](https://img.shields.io/badge/LMC8.4%20XML-7%20Presets-38D9FF)
+[Build \& Release Camera Pro APK](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fdeveloperofjavaking-glitch%2FPaklu_cammera_android-app%2Factions%2Fworkflows%2Fmain.yml)
 
-**Camera Pro** is an LMC8.4-inspired Android camera app built automatically via **GitHub Actions**. Only your editable assets (`xml_configs/`, `sounds/`, `logo/`, and `package.json`) live in the repo—everything else is generated, compiled, packaged as **APK + RAR**, and published to **GitHub Releases** automatically.
-
----
-
-## Clean Repo Structure
-
-```text
-your-repo/
-├── .github/
-│   └── workflows/
-│       └── build-and-release.yml   # Bash build + APK/RAR + auto GitHub Release
-├── logo/
-│   ├── logo.png                    # Square launcher logo (auto-resized to all mipmaps)
-│   └── logo_round.png              # Round launcher logo
-├── sounds/
-│   ├── shutter_sound.wav           # Mechanical shutter sound
-│   └── focus_beep.wav              # AF lock beep sound
-├── xml_configs/                    # 7 bundled LMC8.4 XML filter configs
-│   ├── Canon Warm Film.xml
-│   ├── DSLR Natural 8K.xml
-│   ├── Emerald Enhance.xml
-│   ├── iPhone Crisp Tone.xml
-│   ├── Pixel HDR Pro.xml
-│   ├── Vivid Coastal.xml
-│   └── Zeiss Cinema Pro.xml
-├── package.json                    # App name, package ID, version & asset paths
-└── README.md
-```
-
----
+**Camera Pro** (`com.procam.bdcreator.aijavadevs`) is a lightweight Android camera app built completely by GitHub Actions (`.github/workflows/main.yml`) from a minimal asset repository.
 
 ## Features
 
-- **LMC8.4-Style Big Filter Dot** at the top center — tap to pick any built-in XML filter or `Original (No Filter)`
-- **7 Built-in XML Filter Configs** stored offline inside the app (`assets/xml_configs/`)
-- **Post-Capture Processing** — applies saturation, contrast, brightness, RGB gains, warmth & optical vignette before saving
-- **Full Pro Controls** — Flash (`AUTO`/`ON`/`OFF`), Torch, Timer (`3s`/`5s`/`10s`), Grid (`3x3`/`4x4`), EV slider, Zoom pills (`1.0x`/`2.0x`/`5.0x`), pinch-to-zoom, tap-to-focus & front/rear flip
-- **Custom Audio** — Uses your `sounds/shutter_sound.wav` and `sounds/focus_beep.wav` (with mute toggle)
-- **Save Location** — Saves photos to `Download/camera/IMG_yyyyMMdd_HHmmss_SSS.jpg`
+- **CameraX 1.4.1 Preview & Capture** using `ResolutionSelector` + `AspectRatioStrategy` (`4:3` / `16:9`)
+- **LMC8.4-style Top Filter Dot** with **7 built-in offline XML filters**
+- **Custom `.xml` Import** from phone storage (validated on a background thread with 2 MB size limit and filename sanitization)
+- **Filter Intensity Slider (0%–100%)** and optional **Watermark (`WM`)** toggle
+- **EXIF Metadata Preservation** (Date, SubSec time, Make/Model/Software, Exposure, Exposure Bias, Aperture, Shutter Speed, ISO, Focal Length, Flash, White Balance, and GPS tags)
+- **Pro Controls**: Flash (Auto/On/Off), Torch (with failure rollback), Timer (3s/5s/10s), Grid (`3x3`/`4x4`), EV slider, Pinch & Pill Zoom, and Volume Button Shutter (repeat-guarded)
+- **OOM-Safe Photo Processing**: in-place watermark drawing, progressive downsampling retry (`4096 → 2560 → 1920 → 1280`), and graceful fallback to original image on low memory
+- **Edge-to-Edge UI**: dynamic status bar, display cutout, and navigation bar inset handling with DPI-scaled focus ring
+- **Automated Signed APK + RAR Build & GitHub Release Publishing** with Gradle `lint` report artifacts
 
----
+## Repository Structure
 
-## Included XML Filter Presets
+```text
+.
+├── .github/workflows/main.yml   # Generates the full Android project, builds APK/RAR, runs lint & publishes release
+├── logo/                        # App launcher icons (logo.png, logo_round.png)
+├── sounds/                      # Optional shutter_sound.wav & focus_beep.wav (guarded if missing)
+├── xml_configs/                 # Built-in LMC8.4 XML filter configs
+├── package.json                 # App name, applicationId, version, SDK levels, photoSaveSubfolder & asset paths
+└── README.md
+```
 
-| Filter Name | Original XML | Character |
-| :--- | :--- | :--- |
-| **Canon Warm Film** | `Pro Canon.xml` | Warm golden skin tones, rich reds, filmic contrast |
-| **DSLR Natural 8K** | `dslr 2027.xml` / `8k quality.xml` | Natural DSLR tones with subtle optical vignette |
-| **Emerald Enhance** | `AutoEnhanced by lher.xml` | Crisp cool-emerald color boost |
-| **iPhone Crisp Tone** | `iphone 18 Pro.xml` | Clean Smart HDR style with soft warm highlights |
-| **Pixel HDR Pro** | `GoPix.xml` | Punchy HDR clarity, lifted shadows & balanced blues |
-| **Vivid Coastal** | `Naval shoot.xml` | High-saturation vibrant outdoor & portrait tones |
-| **Zeiss Cinema Pro** | `x300 pro.xml` | Cinematic deep contrast with cool shadows |
+## Versioning
 
----
+`main.yml` reads `version` (`MAJOR.MINOR.PATCH`) from `package.json` and builds unique release tags as:
 
-## Easy Customization
+```text
+v${MAJOR}.${MINOR}.${GITHUB_RUN_NUMBER}
+```
 
-- **Add/Remove XML Filters:** Drop any `.xml` file into `xml_configs/` and push.
-- **Change App Name / Version / Package ID:** Edit `package.json` and push.
-- **Change Sounds:** Replace `sounds/shutter_sound.wav` or `sounds/focus_beep.wav`.
-- **Change Logo:** Replace `logo/logo.png` and `logo/logo_round.png`.
+## Persistent Release Signing (Recommended)
 
----
+To allow seamless in-place APK updates across builds, add these **GitHub Repository Secrets**:
 
-## Automatic GitHub Release
+- `KEYSTORE_BASE64` — Base64-encoded `.jks` keystore file
+- `KEYSTORE_PASSWORD` — Keystore password
+- `KEY_ALIAS` — Signing key alias
+- `KEY_PASSWORD` — Signing key password
 
-Every push to `main` or `master` (or manual run from the **Actions** tab) automatically:
-1. Reads metadata from `package.json`
-2. Builds the Android project using `xml_configs/`, `sounds/`, and `logo/`
-3. Generates **`CameraPro-v1.0.<run_number>.apk`** and **`CameraPro-v1.0.<run_number>.rar`** (APK + XML configs + README)
-4. Publishes a **GitHub Release** with **tag**, **title**, **release notes**, and both files attached
-
-> **Important:** Enable **Read and write permissions** under **Settings → Actions → General → Workflow permissions**.
+If secrets are not configured, the workflow generates a temporary keystore with a random masked password and emits a warning.
